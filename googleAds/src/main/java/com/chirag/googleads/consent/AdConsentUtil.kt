@@ -33,12 +33,9 @@ import java.util.concurrent.atomic.AtomicBoolean
      */
     private fun initAdSdkIfNeeded(context: Context) {
         if (isInitialized.getAndSet(true)) return // Prevent re-initialization
-        // Set test device IDs for debugging ads (optional)
-       val deviceTestId = listOf(TEST_DEVICE_HASHED_ID).takeIf { BuildConfig.DEBUG }?: LocalAdPrefHelper.getTestDeviceIds()
-
         MobileAds.setRequestConfiguration(
             RequestConfiguration.Builder()
-                .setTestDeviceIds(deviceTestId)
+                .setTestDeviceIds(getTestDeviceIds())
                 .build()
         )
 
@@ -148,6 +145,15 @@ import java.util.concurrent.atomic.AtomicBoolean
             // Error will be non-null if ad inspector closed due to an error.
             error?.let { Logger.makeTextToast(context, it.message, Toast.LENGTH_SHORT) }
         }
+    }
+
+    /**
+     * Test devices for both ad requests and UMP consent debugging: the IDs set through
+     * [LocalAdPrefHelper.setTestDeviceIds], plus [TEST_DEVICE_HASHED_ID] in debug builds.
+     */
+    internal fun getTestDeviceIds(): List<String> {
+        val configured = LocalAdPrefHelper.getTestDeviceIds()
+        return if (BuildConfig.DEBUG) (configured + TEST_DEVICE_HASHED_ID).distinct() else configured
     }
 
     const val TEST_DEVICE_HASHED_ID = "94E478E0C133848F5605B6D42EE2640D"

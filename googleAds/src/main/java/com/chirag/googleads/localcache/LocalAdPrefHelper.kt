@@ -7,10 +7,6 @@ import android.net.NetworkCapabilities
 import android.os.Build
 import com.chirag.googleads.BuildConfig
 import com.chirag.googleads.util.Logger
-import java.io.IOException
-import java.net.InetSocketAddress
-import java.net.Socket
-import java.util.concurrent.Executors
 
 
 object LocalAdPrefHelper {
@@ -34,8 +30,19 @@ object LocalAdPrefHelper {
 
     private const val KEY_IS_MUTE_AD = "is_mute_ad"
 
+    /**
+     * Initializes the preference store backing every setter in this object.
+     * Called automatically by [com.chirag.googleads.base.ApplicationLifecycleManagerOpenAds.initialize]
+     * and [com.chirag.googleads.base.ApplicationLifecycleManager.initialize]; call it yourself only if you
+     * use neither. Setters called before initialization are silently ignored.
+     */
+    fun init(context: Context) {
+        PreferenceManager.init(context.applicationContext)
+    }
+
+    @Deprecated("Renamed to init", ReplaceWith("init(context)"))
     fun ifPrefManagerCrash(context: Context) {
-        PreferenceManager.init(context)
+        init(context)
     }
 
     // Banner Ad ID
@@ -114,7 +121,7 @@ object LocalAdPrefHelper {
         // Return true if activity is from the module
 
         if (isInternetAvailable(activity).not()) {
-            Logger.e("TAG_Localdata", "isAdsEnabled:  isInternetAvailabl  eNot Availble ")
+            Logger.e("TAG_Localdata", "isAdsEnabled: internet not available")
             return false
         }
 
@@ -162,8 +169,7 @@ object LocalAdPrefHelper {
     }
 
     internal fun getTestDeviceIds(): List<String> {
-        val idsString =
-            PreferenceManager.getString(KEY_TEST_DEVICE_IDS, "94E478E0C133848F5605B6D42EE2640D")
+        val idsString = PreferenceManager.getString(KEY_TEST_DEVICE_IDS, "")
         return idsString.split(",").map { it.trim() }.filter { it.isNotEmpty() }
     }
 
@@ -195,6 +201,15 @@ object LocalAdPrefHelper {
         return versionCode
     }
 
+    /** Whether native ad videos start muted. Defaults to true. */
+    fun setIsMuteAd(isMuteAd: Boolean) {
+        PreferenceManager.putBoolean(KEY_IS_MUTE_AD, isMuteAd)
+    }
+
+    internal fun getIsMuteAd(default: Boolean = true): Boolean {
+        return PreferenceManager.getBoolean(KEY_IS_MUTE_AD, default)
+    }
+
     fun enableAdsLogging(isEnableLogs: Boolean=false){
         Logger.isLoggingEnabled = isEnableLogs
     }
@@ -206,32 +221,25 @@ object LocalAdPrefHelper {
         PreferenceManager.remove(KEY_GOOGLE_INTERSTITIAL_AD_ID)
         PreferenceManager.remove(KEY_GOOGLE_NATIVE_AD_ID)
         PreferenceManager.remove(KEY_GOOGLE_REWARDED_AD_ID)
+        PreferenceManager.remove(KEY_GOOGLE_REWARDED_INTERSTITIAL_AD_ID)
+        PreferenceManager.remove(KEY_GOOGLE_APP_OPEN_AD_ID)
         PreferenceManager.remove(KEY_IS_ADS_ENABLED)
     }
 
 
+    /**
+     * Returns true when the active network is validated by the system as having internet access.
+     * Non-blocking, so it is safe to call on the main thread before every ad request.
+     * [timeoutMs] is kept for source compatibility and is no longer used.
+     */
+    @Suppress("UNUSED_PARAMETER")
     fun isInternetAvailable(context: Context, timeoutMs: Int = 3000): Boolean {
         if (!isNetworkAvailable(context)) return false
-
-        val executor = Executors.newSingleThreadExecutor()
-        val future = executor.submit<Boolean> {
-            try {
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress("8.8.8.8", 53), timeoutMs)
-                    true
-                }
-            } catch (e: IOException) {
-                false
-            }
-        }
-
-        return try {
-            future.get() // Waits for the result (blocking, but runs in background)
-        } catch (e: Exception) {
-            false
-        } finally {
-            executor.shutdown()
-        }
+        val connectivityManager =
+            context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val capabilities =
+            connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     fun isNetworkAvailable(context: Context): Boolean {

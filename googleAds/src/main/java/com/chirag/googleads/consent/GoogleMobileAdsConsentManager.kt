@@ -3,7 +3,6 @@ package com.chirag.googleads.consent
 
 import android.app.Activity
 import android.content.Context
-import com.chirag.googleads.consent.AdConsentUtil.TEST_DEVICE_HASHED_ID
 import com.google.android.ump.ConsentDebugSettings
 import com.google.android.ump.ConsentForm.OnConsentFormDismissedListener
 import com.google.android.ump.ConsentInformation
@@ -44,11 +43,10 @@ internal class GoogleMobileAdsConsentManager private constructor(context: Contex
         onConsentGatheringCompleteListener: OnConsentGatheringCompleteListener,
     ) {
         // For testing purposes, you can force a DebugGeography of EEA or NOT_EEA.
-        val debugSettings =
-            ConsentDebugSettings.Builder(activity)
-                // .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
-                .addTestDeviceHashedId(TEST_DEVICE_HASHED_ID)
-                .build()
+        val debugSettingsBuilder = ConsentDebugSettings.Builder(activity)
+            // .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
+        AdConsentUtil.getTestDeviceIds().forEach { debugSettingsBuilder.addTestDeviceHashedId(it) }
+        val debugSettings = debugSettingsBuilder.build()
 
         val params = ConsentRequestParameters.Builder().setConsentDebugSettings(debugSettings).build()
 

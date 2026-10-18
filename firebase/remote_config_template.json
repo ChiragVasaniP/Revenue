@@ -1,0 +1,107 @@
+{
+  "parameterGroups": {
+    "recordix_ads": {
+      "description": "Ads module configuration for LocalAdPrefHelper (ad unit IDs are Google test IDs - replace before release)",
+      "parameters": {
+        "recordix_google_banner_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/9214589741"
+          },
+          "description": "LocalAdPrefHelper.setBannerAdId",
+          "valueType": "STRING"
+        },
+        "recordix_google_interstitial_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/1033173712"
+          },
+          "description": "LocalAdPrefHelper.setInterstitialAdId",
+          "valueType": "STRING"
+        },
+        "recordix_google_native_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/2247696110"
+          },
+          "description": "LocalAdPrefHelper.setNativeAdId",
+          "valueType": "STRING"
+        },
+        "recordix_google_rewarded_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/5224354917"
+          },
+          "description": "LocalAdPrefHelper.setRewardedAdId",
+          "valueType": "STRING"
+        },
+        "recordix_google_rewarded_interstitial_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/5354046379"
+          },
+          "description": "LocalAdPrefHelper.setRewardedInterstitialAdId",
+          "valueType": "STRING"
+        },
+        "recordix_google_app_open_ad_id": {
+          "defaultValue": {
+            "value": "ca-app-pub-3940256099942544/9257395921"
+          },
+          "description": "LocalAdPrefHelper.setAppOpenAdId",
+          "valueType": "STRING"
+        },
+        "recordix_is_ads_enabled": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "LocalAdPrefHelper.setAdsEnabled - global kill switch",
+          "valueType": "BOOLEAN"
+        },
+        "recordix_play_console_app_version_code": {
+          "defaultValue": {
+            "value": "0"
+          },
+          "description": "LocalAdPrefHelper.setPlayConsoleAppVersionCode - hide all ads for this versionCode (0 = never)",
+          "valueType": "NUMBER"
+        },
+        "recordix_ad_click_counter": {
+          "defaultValue": {
+            "value": "5"
+          },
+          "description": "LocalAdPrefHelper.setOnClickCounterAd - show an ad every N clicks",
+          "valueType": "NUMBER"
+        },
+        "recordix_ad_click_type": {
+          "defaultValue": {
+            "value": "interstitial"
+          },
+          "description": "LocalAdPrefHelper.setClickAdType - interstitial | reward | noun (no ad)",
+          "valueType": "STRING"
+        },
+        "recordix_is_mute_ad": {
+          "defaultValue": {
+            "value": "true"
+          },
+          "description": "LocalAdPrefHelper.setIsMuteAd - native ad videos start muted",
+          "valueType": "BOOLEAN"
+        },
+        "recordix_is_debug_ads": {
+          "defaultValue": {
+            "value": "false"
+          },
+          "description": "LocalAdPrefHelper.setIsDebugAds - force Google test ad units",
+          "valueType": "BOOLEAN"
+        },
+        "recordix_debug_app_version": {
+          "defaultValue": {
+            "value": "0"
+          },
+          "description": "LocalAdPrefHelper.setDebugAppVersion - debug ads only apply to this versionCode",
+          "valueType": "NUMBER"
+        },
+        "recordix_test_device_ids": {
+          "defaultValue": {
+            "value": ""
+          },
+          "description": "LocalAdPrefHelper.setTestDeviceIds - comma-separated hashed device IDs",
+          "valueType": "STRING"
+        }
+      }
+    }
+  }
+}

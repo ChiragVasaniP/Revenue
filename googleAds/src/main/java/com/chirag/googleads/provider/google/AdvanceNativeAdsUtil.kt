@@ -30,7 +30,7 @@ internal object AdvanceNativeAdsUtil {
     fun loadAndShowNativeAd(
         activity: Activity,
         container: ViewGroup,
-        startMuted: Boolean = true
+        startMuted: Boolean = LocalAdPrefHelper.getIsMuteAd()
     ) {
         val builder = AdLoader.Builder(activity, NATIVE_AD_UNIT_ID.takeIf { BuildConfig.DEBUG  || LocalAdPrefHelper.getIsDebugAds(activity = activity)}?: LocalAdPrefHelper.getNativeAdId(NATIVE_AD_UNIT_ID))
 

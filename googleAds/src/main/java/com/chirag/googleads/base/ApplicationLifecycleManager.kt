@@ -5,6 +5,7 @@ import android.app.Application
 import android.os.Bundle
 import androidx.annotation.NonNull
 import androidx.annotation.Nullable
+import com.chirag.googleads.localcache.LocalAdPrefHelper
 import com.chirag.googleads.util.Logger
 import java.util.concurrent.CopyOnWriteArrayList
 
@@ -44,6 +45,8 @@ class ApplicationLifecycleManager private constructor() {
      * Call this in your Application.onCreate()
      */
     fun initialize(application: Application) {
+        LocalAdPrefHelper.init(application)
+
         if (isInitialized) {
             Logger.w("chirag_lifecycle_", "ApplicationLifecycleManager already initialized")
             return
