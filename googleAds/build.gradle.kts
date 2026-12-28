@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.compose.compiler)
-//    `maven-publish`
+    `maven-publish`
 }
 
 android {
@@ -39,6 +39,12 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
     }
 
 }
@@ -89,3 +95,14 @@ dependencies {
 
 }
 
+// JitPack passes the group and version with -Pgroup and -Pversion
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            artifactId = "googleAds"
+            afterEvaluate {
+                from(components["release"])
+            }
+        }
+    }
+}
