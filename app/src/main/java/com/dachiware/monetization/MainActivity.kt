@@ -70,6 +70,11 @@ class MainActivity : AppCompatActivity() {
 //        Enable Debug Ad's
         LocalAdPrefHelper.setIsDebugAds(true)
         LocalAdPrefHelper.setDebugAppVersion(BuildConfig.VERSION_CODE.toLong())
-        LocalAdPrefHelper.setTestDeviceIds("94E478E0C133848F5605B6D42EE2640D")
+        LocalAdPrefHelper.setTestDeviceIdsList(
+            listOf(
+                "94E478E0C133848F5605B6D42EE2640D",
+                "18952C185C6E620FB488EA4F24976DF9" // Xiaomi 2406ERN9CI
+            )
+        )
     }
 }

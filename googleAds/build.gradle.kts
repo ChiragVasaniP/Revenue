@@ -1,13 +1,12 @@
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
 //    `maven-publish`
 }
 
 android {
     namespace = "com.chirag.googleads"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 24
@@ -41,12 +40,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-    }
 
 }
 
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+    }
+}
 
 dependencies {
 
@@ -63,11 +65,12 @@ dependencies {
     implementation(libs.sdp.android)
     implementation(libs.ssp.android)
 
-    val composeBom = platform("androidx.compose:compose-bom:2025.05.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.08.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
     // Material Design 3
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.compose.runtime:runtime:1.6.7") // Example version, use the latest stable
@@ -76,7 +79,13 @@ dependencies {
     implementation ("androidx.lifecycle:lifecycle-process:2.9.2")
     implementation ("androidx.multidex:multidex:2.0.1")
 
-    implementation ("com.google.android.gms:play-services-ads:24.8.0")
+//    implementation ("com.google.android.gms:play-services-ads:24.8.0")
+    implementation("com.google.android.gms:play-services-ads:25.6.0")
     implementation ("com.google.android.ump:user-messaging-platform:4.0.0")
+
+//    Unity Ads Mediation for the admob <--  Unity
+    implementation("com.unity3d.ads:unity-ads:4.22.0")
+    implementation("com.google.ads.mediation:unity:4.22.0.0")
+
 }
 

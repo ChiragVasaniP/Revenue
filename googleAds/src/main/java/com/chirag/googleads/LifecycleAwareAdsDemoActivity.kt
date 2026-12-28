@@ -72,6 +72,16 @@ class LifecycleAwareAdsDemoActivity : AppCompatActivity() {
         }
         buttonContainer.addView(privacySettingsButton)
 
+        // Ad Inspector Button (AdMob debugger, opens only on registered test devices)
+        val adInspectorButton = Button(this).apply {
+            text = "Open Ad Inspector (Debug)"
+            setOnClickListener {
+                addEventLog("Opening Ad Inspector")
+                AdConsentUtil.openGoogleAdsInspect(this@LifecycleAwareAdsDemoActivity)
+            }
+        }
+        buttonContainer.addView(adInspectorButton)
+
         // Banner Ad Button
         val bannerButton = Button(this).apply {
             text = "Show Banner Ad"
