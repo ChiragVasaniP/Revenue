@@ -165,7 +165,7 @@ class LifecycleAwareAdsManager private constructor() : ApplicationLifecycleListe
      */
     fun showRewardAds(
         activity: Activity,
-        onRewardEarned: (reward: RewardItem) -> Unit,
+        onRewardEarned: () -> Unit,
         onAdClosed: () -> Unit
     ) {
         if (!canShowAds(activity)) {
@@ -327,7 +327,7 @@ class LifecycleAwareAdsManager private constructor() : ApplicationLifecycleListe
         @JvmStatic
         fun showRewardAdsStatic(
             activity: Activity,
-            onRewardEarned: (reward: RewardItem) -> Unit,
+            onRewardEarned: () -> Unit,
             onAdClosed: () -> Unit
         ) {
             instanceLifecycle.getInstance().showRewardAds(activity, onRewardEarned, onAdClosed)

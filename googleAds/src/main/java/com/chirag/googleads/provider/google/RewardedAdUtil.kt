@@ -30,7 +30,7 @@ internal object RewardedAdUtil {
      */
     fun loadAndShowAd(
         activity: Activity,
-        onRewardEarned: (reward: RewardItem) -> Unit,
+        onRewardEarned: () -> Unit,
         onAdClosed: () -> Unit
     ) {
         if (isLoading) {
@@ -85,7 +85,7 @@ internal object RewardedAdUtil {
                         activity,
                         OnUserEarnedRewardListener { rewardItem ->
                             Logger.d(TAG, "User earned reward: ${rewardItem.amount} ${rewardItem.type}")
-                            onRewardEarned(rewardItem)
+                            onRewardEarned()
                         }
                     )
                 }

@@ -213,8 +213,8 @@ class LifecycleAwareAdsDemoActivity : AppCompatActivity() {
         
         adsManager.showRewardAds(
             activity = this,
-            onRewardEarned = { reward ->
-                addEventLog("Reward earned: ${reward.amount} ${reward.type}")
+            onRewardEarned = {  ->
+                addEventLog("Reward earned:")
                 updateStatus("Reward earned!")
             },
             onAdClosed = {

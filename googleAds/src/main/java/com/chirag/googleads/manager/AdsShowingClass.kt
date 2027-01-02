@@ -53,7 +53,7 @@ object AdsShowingClass {
      */
     fun showRewardAds(
         activity: Activity,
-        onRewardEarned: (reward: RewardItem) -> Unit,
+        onRewardEarned: () -> Unit,
         onAdClosed: () -> Unit
     ) {
         if (!canShowAds(activity)) {
